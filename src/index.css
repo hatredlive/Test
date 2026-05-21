@@ -1,44 +1,82 @@
-/**
- * Main CSS File
- *
- * Tailwind CSS v4 - Using new @import syntax
- * Docs: https://tailwindcss.com/docs/installation/using-vite
- */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
 
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* Tell Tailwind where to scan for classes */
-@source "./**/*.{js,jsx,ts,tsx}";
-@source "../index.html";
+/* CSS variables: dark theme as default, light overrides are defined later */
+:root {
+  --color-primary: #ff623e;
+  --color-primary-foreground: #000000;
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-border: #1a2230;
+  --radius-lg: 1.5rem;
+}
 
-/**
- * Custom Global Styles
- *
- * Add your custom global styles here if needed
- * Prefer using Tailwind utilities in components
- */
-
-/* Smooth scrolling for anchor links */
 html {
   scroll-behavior: smooth;
 }
 
-/* Optional: Custom scrollbar styles */
-/* Uncomment if you want custom scrollbar
-::-webkit-scrollbar {
-  width: 10px;
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(249, 115, 22, 0.12), transparent 28%),
+    linear-gradient(180deg, #020617 0%, #090a0f 100%);
+  color: #ffffff;
+  font-family:
+    'Quicksand',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
+* {
+  box-sizing: border-box;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 5px;
+::selection {
+  background: rgba(249, 115, 22, 0.25);
+  color: #ffffff;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
-*/
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Light theme overrides when `data-theme="light"` is set on <html> */
+:root[data-theme='light'] {
+  --color-primary: #ff623e;
+  --color-primary-foreground: #ffffff;
+  --color-background: #ffffff;
+  --color-foreground: #0b1220;
+  --color-border: #e6e6e6;
+}
+
+[data-theme='light'] body {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  color: var(--color-foreground);
+}
+
+[data-theme='light'] .text-white {
+  color: var(--color-foreground) !important;
+}
+
+[data-theme='light'] .bg-black {
+  background: #fff !important;
+}
+
+[data-theme='light'] .border-white\/10 {
+  border-color: rgba(10, 10, 10, 0.06) !important;
+}
